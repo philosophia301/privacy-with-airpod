@@ -17,12 +17,12 @@ if [[ -z "$identity" ]]; then
         awk -v suffix="($team_id)\"" '/"Developer ID Application: / && index($0, suffix) { print $2; exit }')"
 fi
 if [[ -z "$identity" ]]; then
-    printf '팀 %s의 Developer ID Application 인증서가 키체인에 없음. docs/development.md의 직접 배포 준비를 확인할 것.\n' "$team_id" >&2
+    printf '팀 %s의 Developer ID Application 인증서가 키체인에 없음. docs/release.md의 직접 배포 준비를 확인할 것.\n' "$team_id" >&2
     exit 1
 fi
 # 빌드 전에 공증 인증을 확인해 긴 작업 뒤 실패를 피함.
 if (( notarize )) && ! xcrun notarytool history --keychain-profile "$notary_profile" >/dev/null; then
-    printf '공증 키체인 프로필 %s를 사용할 수 없음. docs/development.md의 직접 배포 준비를 확인할 것.\n' "$notary_profile" >&2
+    printf '공증 키체인 프로필 %s를 사용할 수 없음. docs/release.md의 직접 배포 준비를 확인할 것.\n' "$notary_profile" >&2
     exit 1
 fi
 
