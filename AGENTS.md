@@ -1,6 +1,6 @@
 # 프로젝트 작업 안내
 
-AirPods 착용 중 고개를 돌리거나 자리를 벗어나면 Mac 화면을 블러 처리하는 앱을 준비 중임. 현재는 승인된 사용자 흐름의 첫 실험 앱을 구현 중이며 제품의 최종 실패·복귀 정책은 확정 전임.
+AirPods 착용 중 고개를 돌리거나 자리를 벗어나면 Mac 화면을 블러 처리하는 앱을 준비 중임.
 
 작업 시작 시 이 파일과 [ROADMAP](ROADMAP.md)의 단위 상태, 진행 단위가 있으면 그 [TODO](TODO.md) 절을 먼저 읽음.
 승인된 제품 행동은 [spec](docs/spec.md), 결정 절차는 [spec 결정 규칙](docs/rules/spec-decisions.md)이 소유함. 대화에서 받은 최신 사용자 지시를 우선하고 중요한 결정을 정본에 반영함.
@@ -10,8 +10,8 @@ AirPods 착용 중 고개를 돌리거나 자리를 벗어나면 Mac 화면을 �
 | 경로 | 소유 내용 |
 | --- | --- |
 | `Package.swift` | Swift target·의존성(Sparkle 판본 고정)·지원 OS |
-| `Sources/PrivacyCore/` | 각도와 블러 분포·순수 계측 계산. `SeatPresence`는 머리 가속도 모양으로 일어섬과 앉음을 판정하는 상태 기계임. 2026-11-20부터 앱은 쓰지 않고 실측 도구와 자리 이탈 고도화(ROADMAP 단위 6)에만 씀. OS UI 의존 금지 |
-| `Sources/PrivacyAirPods/` | 앱 조립·메뉴·센서·화면 어댑터. 설정 창 화면은 `Settings/`가 소유함. `AppModel`은 보정·배치·보호·입력 중단 정책을 소유하고 `HeadMotionSource`·`FrameClock`·화면 목록·알림 경계를 주입받음. sample마다 바뀌는 표시값은 `LiveReadout`이 소유함. `RenderSettings`는 화면 위치별 블러 규칙, `ScreenCover`와 `SpaceTransitionBackdrop`은 실제 보호의 독립 공간 가변 블러·정확한 마스크 캐시·창 수명, `PreviewRenderer`는 설정 미리보기 비동기 수명 소유. `DisplayLayout`은 연결 화면 조회와 물리 초기 배치 변환, `LaunchOptions`는 실행 인자, `ProtectionSmokeTest`는 배포 산출물 확인을 소유함. `UpdateState`는 필수 업데이트 판정과 설정 창 차단, `SparkleUpdater`는 Sparkle 연결을 소유함. `SettingsMemory`는 설정과 모니터 조합별 배치의 저장 형식과 읽기·쓰기, `LoginItem`은 로그인할 때 열기의 상태와 macOS 로그인 항목 연결을 소유함. 자리 이탈 감지(걷기 감지 연결, 자리 비움 판정과 복귀)는 2026-11-20 앱에서 뺐고 빠지기 전 코드는 커밋 `d993e5c`에 있음 |
+| `Sources/PrivacyCore/` | 각도와 블러 분포·순수 계측 계산. `SeatPresence`는 머리 가속도 모양으로 일어섬과 앉음을 판정하는 상태 기계임. 앱은 쓰지 않고 실측 도구와 자리 이탈 고도화(ROADMAP 단위 6)에만 씀. OS UI 의존 금지 |
+| `Sources/PrivacyAirPods/` | 앱 조립·메뉴·센서·화면 어댑터. 설정 창 화면은 `Settings/`가 소유함. `AppModel`은 보정·배치·보호·입력 중단 정책을 소유하고 `HeadMotionSource`·`FrameClock`·화면 목록·알림 경계를 주입받음. sample마다 바뀌는 표시값은 `LiveReadout`이 소유함. `RenderSettings`는 화면 위치별 블러 규칙, `ScreenCover`와 `SpaceTransitionBackdrop`은 실제 보호의 독립 공간 가변 블러·정확한 마스크 캐시·창 수명, `PreviewRenderer`는 설정 미리보기 비동기 수명 소유. `DisplayLayout`은 연결 화면 조회와 물리 초기 배치 변환, `LaunchOptions`는 실행 인자, `ProtectionSmokeTest`는 배포 산출물 확인을 소유함. `UpdateState`는 필수 업데이트 판정과 설정 창 차단, `SparkleUpdater`는 Sparkle 연결을 소유함. `SettingsMemory`는 설정과 모니터 조합별 배치의 저장 형식과 읽기·쓰기, `LoginItem`은 로그인할 때 열기의 상태와 macOS 로그인 항목 연결을 소유함. 자리 이탈 감지(걷기 감지 연결, 자리 비움 판정과 복귀)는 앱에 없고 다시 넣기는 ROADMAP 단위 6이 맡음 |
 | `Sources/PrivacyAirPods/MenuBarIcon.swift` | 메뉴 막대 아이콘의 리듬 규칙(`MenuBarBlurRhythm`), 프레임 로드, 전환 구간에서만 주는 갱신(`MenuBarIconModel`), 동작 줄이기와 SF Symbol 대체, 판본 문구 |
 | `Sources/PrivacyAirPods/SwimStage.swift` | 블러 설정에서 바로 구하는 바다 앞단과 치키 자리. 한 화면은 회전축 기준, 여러 화면은 배치 전체의 시선 기준 각도로 계산해 물가, 물 깊이, 치키 위치와 크기와 높이가 화면 경계를 이어 넘음 |
 | `Sources/PrivacyAirPods/SwimOverlay.swift` | 실제 가림과 설정 예제가 공유하는 그림 파일 읽기(물 페이지 미리 읽기, 반복 물 만들기), 물 무늬를 넘기는 공용 시계, 앞단마다의 물가와 깊은 물과 치키 표시 |
@@ -20,7 +20,7 @@ AirPods 착용 중 고개를 돌리거나 자리를 벗어나면 Mac 화면을 �
 | `Tests/PrivacyAppTests/` | 실제 Core Image 렌더링·앱 어댑터 검증. `ProtectionFlowTests`는 실제 가림 창 마스크를 관측하는 사용자 흐름 e2e, `Support/ProtectionHarness.swift`는 AirPods·시계·알림 대역을 소유함. `ReadinessFlowTests`는 준비 항목 상태 e2e임. `LayoutEditingFlowTests`는 지도 조작이 실제 보호 경계를 바꾸는 e2e임. `SettingsMemoryFlowTests`는 재실행과 모니터 조합 변경에서 설정과 배치가 되살아나는 e2e, `LoginItemFlowTests`는 로그인 항목 대역으로 스위치 상태를 확인하는 검사임. `RequiredUpdateFlowTests`는 실제 Sparkle이 appcast를 판정해 차단 상태에 이르는 e2e, `Support/LocalFeedServer.swift`는 배포 서버 대역을 소유함 |
 | `Tests/PrivacyAppTests/SwimOverlayTests.swift` | 헤엄 가림의 좌우 방향, 정지와 복귀 픽셀, 블러 10% 자리의 물가, 고개를 멈춘 동안의 물 움직임과 미리 읽기, 그림 오류 복구, 화면 경계를 넘는 한 바다와 치키, 늦은 입력과 비상 가림 대체 확인 |
 | `Tests/PrivacyCoreTests/` | 각도 경계·독립 입력으로 검증하는 계측 테스트. `SeatPresenceTests`는 합성 가속도 경로로 일어섬, 앉음 확인, 숙였다 펴기, 걷는 중 무시, 걷다 바로 앉기, 끊김과 깨진 값을 확인함 |
-| `scripts/diagnostics/` | `GridMetrics.swift`는 전체 프레임의 수치 격자 추출, `audit-grid.py`는 기준 대비 공간 품질 분석, `verify-diagnostics.py`는 독립 검사 병렬 실행·내용 기반 캐시를 소유함. `metric-log.py`는 일반/압축 수치 로그 읽기, `fixtures/transition/`은 과거 실패·불충분의 재현 입력을 소유함. `audit-transition.py`는 기존 노출 분류를 재사용해 제스처 유효성·관측 공백·장면 재등장 신호를 종합함. 합성 예제 기반의 격리 화면 실험과 별도 Blur Lab 빌드·수동/AirPods 비교. 제품 설정과 분리하며 화면 내용은 저장하지 않음. `BackdropSPI`는 공통 PrivacyBackdrop 어댑터 위에 비교용 속성·계측만 추가함. `SeatRecorder.swift`(명령행과 AirPods 기록), `SeatRecording.swift`(기록 형식, 빠지기 전 앱 자리 비움 규칙 재현, 앱 기준 입력 나이, 단계별 보고), `SeatProtocol.swift`(측정 순서와 합성 기록), `build-seat-recorder.py`는 자리 이탈 판정 기준 실측 도구임. 이 도구만 사용자가 지정한 파일에 AirPods 머리 움직임 원시값을 쓰며 실제 기록과 보관 방식은 사용자 결정이 필요함 |
+| `scripts/diagnostics/` | `GridMetrics.swift`는 전체 프레임의 수치 격자 추출, `audit-grid.py`는 기준 대비 공간 품질 분석, `verify-diagnostics.py`는 독립 검사 병렬 실행·내용 기반 캐시를 소유함. `metric-log.py`는 일반/압축 수치 로그 읽기, `fixtures/transition/`은 과거 실패·불충분의 재현 입력을 소유함. `audit-transition.py`는 기존 노출 분류를 재사용해 제스처 유효성·관측 공백·장면 재등장 신호를 종합함. 합성 예제 기반의 격리 화면 실험과 별도 Blur Lab 빌드·수동/AirPods 비교. 제품 설정과 분리하며 화면 내용은 저장하지 않음. `BackdropSPI`는 공통 PrivacyBackdrop 어댑터 위에 비교용 속성·계측만 추가함. `SeatRecorder.swift`(명령행과 AirPods 기록), `SeatRecording.swift`(기록 형식, 앱에서 뺀 자리 비움 규칙 재현, 앱 기준 입력 나이, 단계별 보고), `SeatProtocol.swift`(측정 순서와 합성 기록), `build-seat-recorder.py`는 자리 이탈 판정 기준 실측 도구임. 이 도구만 사용자가 지정한 파일에 AirPods 머리 움직임 원시값을 쓰며 실제 기록과 보관 방식은 사용자 결정이 필요함 |
 | `scripts/build-app.sh` | 개발 실행·배포 후보 앱 번들의 유일한 조립 경로. Sparkle framework, 앱 아이콘과 메뉴 막대 아이콘 프레임, 설정 창 포즈와 글꼴 포함, 서명과 SDK 기록 검사 |
 | `scripts/package-dmg.sh` | 직접 배포 DMG의 Developer ID 서명·보호 smoke test·공증·ticket 첨부·Gatekeeper 확인 |
 | `scripts/publish-update.py` | 공증 DMG의 EdDSA 서명·GitHub Release 생성·appcast 항목 추가. 커밋은 하지 않음 |
@@ -66,10 +66,10 @@ AirPods 착용 중 고개를 돌리거나 자리를 벗어나면 Mac 화면을 �
 
 수치 진단 회귀는 `python3 scripts/diagnostics/verify-diagnostics.py --jobs 4 --replay-manifest scripts/diagnostics/fixtures/transition/replay-manifest.json`으로 병렬 실행함. `--fresh`는 캐시를 재사용하지 않음. 캐시 재사용은 오프라인 계약에 한하며 실물 전환 통과가 아님.
 
-문서 변경은 상대 링크 대상, 미정·승인 상태, 정본 중복, 공백을 확인함. Git 초기화 전에는 각 새 파일에 `git diff --no-index --check /dev/null <파일>`을 사용함. 초기화 후에는 `git diff --check`를 사용하고 untracked 파일은 별도로 검사함. 문서 검사는 앱 동작의 증거가 아님.
+문서 변경은 상대 링크 대상, 미정·승인 상태, 정본 중복, 공백을 확인함. `git diff --check`를 사용하고 untracked 파일은 별도로 검사함. 문서 검사는 앱 동작의 증거가 아님.
 
 ## 공통 경계
 
-기본 언어는 한국어, 어투는 역할 기반 명사형 음슴체임. 실행하지 못한 검증은 이유와 남은 위험을 공개함. gate와 정본을 약화하거나 `--no-verify`로 우회하지 않음.
+기본 언어는 한국어, 어투는 역할 기반 명사형 음슴체임. gate와 정본을 약화하거나 `--no-verify`로 우회하지 않음.
 
-UI·UX·권한 확대·완료 조건 변경·외부 반영은 사람이 정함. 승인 범위 안의 가역적 작업은 매 단계 재승인을 기다리지 않음. 진입점은 파싱·호출·출력을 맡고 정책은 한 곳에 둠. 파일 약 500줄과 한 가지 일을 하는 함수 원칙을 지킴.
+UI·UX·권한 확대·완료 조건 변경·외부 반영은 사람이 정함. 진입점은 파싱·호출·출력을 맡고 정책은 한 곳에 둠. 파일 약 500줄과 한 가지 일을 하는 함수 원칙을 지킴.
